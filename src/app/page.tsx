@@ -945,12 +945,12 @@ export default function RoulettePage() {
                               initial={{ opacity: 0, x: -10 }}
                               animate={{ opacity: 1, x: 0 }}
                               className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm border ${
-                               entry.isZero
-                                  ? 'flex items-center gap-3 px-3 py-2 rounded-lg text-sm border bg-yellow-400 border-yellow-500'
+                                entry.isZero
+                                  ? 'bg-gray-50 border-gray-100'
                                   : entry.isWin
-                                  ? 'flex items-center gap-3 px-3 py-2 rounded-lg text-sm border bg-green-500 border-green-600'
-                                  : 'flex items-center gap-3 px-3 py-2 rounded-lg text-sm border bg-red-500 border-red-600'
-                              }
+                                  ? 'bg-green-50/50 border-green-100'
+                                  : 'bg-red-50/50 border-red-100'
+                              }`}
                             >
                               <span className="text-xs text-gray-400 w-8 text-right font-mono">#{entry.id}</span>
                               <CatIcon className="w-3.5 h-3.5 text-gray-500 flex-shrink-0" />
