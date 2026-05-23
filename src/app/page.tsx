@@ -946,46 +946,46 @@ export default function RoulettePage() {
                               animate={{ opacity: 1, x: 0 }}
                               className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm border ${
                                 entry.isZero
-                                  ? 'bg-gray-50 border-gray-100'
+                                  ? 'bg-yellow-100 border-yellow-300'
                                   : entry.isWin
-                                  ? 'bg-green-50/50 border-green-100'
-                                  : 'bg-red-50/50 border-red-100'
+                                  ? 'bg-green-500 text-white'
+                                  : 'bg-red-500 text-white'
                               }`}
                             >
-                              <span className="text-xs text-gray-400 w-8 text-right font-mono">#{entry.id}</span>
-                              <CatIcon className="w-3.5 h-3.5 text-gray-500 flex-shrink-0" />
-                              <Badge variant="outline" className="text-[10px] border-gray-200 flex-shrink-0">
+                              <span className={`text-xs w-8 text-right font-mono ${entry.isZero ? 'text-yellow-800' : 'text-white/70'}`}>#{entry.id}</span>
+                              <CatIcon className={`w-3.5 h-3.5 flex-shrink-0 ${entry.isZero ? 'text-yellow-700' : 'text-white/80'}`} />
+                              <Badge variant="outline" className={`text-[10px] flex-shrink-0 ${entry.isZero ? 'border-yellow-400 text-yellow-800 bg-yellow-200/50' : 'border-white/40 text-white'}`}>
                                 {categoryLabel(entry.category)}
                               </Badge>
-                              <span className="text-xs font-medium flex-shrink-0">{entry.predictedLabel}</span>
-                              <span className="text-gray-300">→</span>
+                              <span className={`text-xs font-medium flex-shrink-0 ${entry.isZero ? 'text-yellow-900' : 'text-white'}`}>{entry.predictedLabel}</span>
+                              <span className={entry.isZero ? 'text-yellow-600' : 'text-white/50'}>→</span>
                               <div className="flex items-center gap-1.5 flex-shrink-0">
-                                <div className={`w-6 h-6 rounded-full flex items-center justify-center text-white font-bold text-[10px] ${
+                                <div className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-[10px] border ${
                                   entry.actualNumber === 0
-                                    ? 'bg-green-600'
+                                    ? 'bg-yellow-300 text-yellow-900 border-yellow-500'
                                     : isRed(entry.actualNumber)
-                                    ? 'bg-red-600'
-                                    : 'bg-zinc-800'
+                                    ? 'bg-red-700 text-white border-red-400'
+                                    : 'bg-zinc-900 text-white border-zinc-600'
                                 }`}>
                                   {entry.actualNumber}
                                 </div>
-                                <span className="text-xs text-gray-500">{entry.actualLabel}</span>
+                                <span className={`text-xs ${entry.isZero ? 'text-yellow-800' : 'text-white/80'}`}>{entry.actualLabel}</span>
                               </div>
                               <div className="flex-1" />
                               {entry.isZero ? (
-                                <Badge variant="secondary" className="text-[10px] bg-gray-100 text-gray-500">ZERO</Badge>
+                                <Badge className="text-[10px] bg-yellow-300 text-yellow-900 font-bold">ZERO</Badge>
                               ) : entry.isWin ? (
-                                <Badge className="text-[10px] bg-green-100 text-green-700">
+                                <Badge className="text-[10px] bg-white text-green-700 font-bold">
                                   <CheckCircle2 className="w-3 h-3 mr-0.5" />WIN
                                 </Badge>
                               ) : (
-                                <Badge className="text-[10px] bg-red-100 text-red-600">
+                                <Badge className="text-[10px] bg-white text-red-700 font-bold">
                                   <XCircle className="w-3 h-3 mr-0.5" />MISS
                                 </Badge>
                               )}
                               <Tooltip>
                                 <TooltipTrigger>
-                                  <span className="text-[10px] text-gray-400 w-10 text-right font-mono">
+                                  <span className={`text-[10px] w-10 text-right font-mono ${entry.isZero ? 'text-yellow-700' : 'text-white/60'}`}>
                                     {Math.round(entry.confidence * 100)}%
                                   </span>
                                 </TooltipTrigger>
@@ -1295,10 +1295,10 @@ export default function RoulettePage() {
         {/* Footer */}
         <footer className="border-t border-gray-200 bg-white/60 backdrop-blur-sm mt-auto">
           <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between text-[10px] text-gray-400">
-            <span>Roulette AI Predictor — Binary Pattern System v6.0</span>
+            <span>Roulette AI Predictor — Binary Pattern System v13</span>
             <div className="flex items-center gap-2">
               <Brain className="w-3 h-3" />
-              <span>19 AI Subsystems · Consensus Voting Engine</span>
+              <span>22+ AI Subsystems · Consensus Voting Engine</span>
             </div>
           </div>
         </footer>
